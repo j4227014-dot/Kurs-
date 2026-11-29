@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BioLearn — персональное обучение на 12 недель</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--primary:#5068dc;--primary2:#7187ed;--ink:#172038;--muted:#758096;--bg:#f5f7fb;--line:#e9edf4;--green:#21af7c;--orange:#e69a47;--red:#dd6666;--soft:#edf1ff}
+    *{box-sizing:border-box}body{margin:0;font-family:Manrope,Arial,sans-serif;color:var(--ink);background:var(--bg)}button,input,textarea,select{font:inherit}button{cursor:pointer}
+    .app{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}.sidebar{position:fixed;width:236px;height:100vh;background:#fff;border-right:1px solid var(--line);padding:22px 16px;z-index:40;display:flex;flex-direction:column}
+    .brand{display:flex;align-items:center;gap:10px;padding:4px 8px 24px}.logo{width:38px;height:38px;border-radius:11px;background:var(--primary);color:#fff;display:grid;place-items:center;font-weight:800}.brand b{font-size:17px}.nav{display:grid;gap:5px}.nav-label{font-size:10px;color:#adb4c1;font-weight:800;padding:12px 10px 5px}.nav button{border:0;background:transparent;color:#69748a;border-radius:11px;height:46px;padding:0 12px;text-align:left;font-weight:700;font-size:13px;display:flex;align-items:center;gap:11px}.nav button.active,.nav button:hover{background:var(--soft);color:var(--primary)}.nav svg{width:19px;height:19px}.user-mini{margin-top:auto;display:flex;align-items:center;gap:9px;padding:10px 8px}.avatar{width:38px;height:38px;border-radius:50%;background:#dde4ff;color:var(--primary);display:grid;place-items:center;font-weight:800}.user-mini b{display:block;font-size:12px}.user-mini span{font-size:10px;color:var(--muted)}
+    .main{grid-column:2;min-width:0}.topbar{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:flex-end;padding:0 28px;position:sticky;top:0;z-index:30}.top-actions{display:flex;align-items:center;gap:8px}.icon-btn{width:40px;height:40px;border:1px solid var(--line);border-radius:11px;background:#fff;color:#69748a;display:grid;place-items:center}.icon-btn svg{width:18px}.profile-btn{border:0;background:transparent;display:flex;align-items:center;gap:8px;color:var(--ink)}.profile-btn span{text-align:left}.profile-btn b,.profile-btn small{display:block}.profile-btn b{font-size:12px}.profile-btn small{font-size:9px;color:var(--muted)}.menu-btn{display:none;margin-right:auto}
+    .content{max-width:1180px;margin:auto;padding:24px 28px 40px}.page{display:none}.page.active{display:block}.page-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:18px}.page-head h1{font-size:24px;margin:0}.page-head p{font-size:12px;color:var(--muted);margin:5px 0 0}.date{font-size:11px;color:var(--muted);background:#fff;border:1px solid var(--line);padding:9px 12px;border-radius:10px;font-weight:700}
+    .hero{min-height:180px;border-radius:18px;background:linear-gradient(125deg,#4d67dc,#7b8dea);color:#fff;padding:26px 30px;display:flex;align-items:center;margin-bottom:18px;overflow:hidden;position:relative}.hero:after{content:"";position:absolute;width:230px;height:230px;border:30px solid rgba(255,255,255,.07);border-radius:50%;right:-70px;top:-130px}.hero-text{position:relative;z-index:2}.hero h2{margin:0 0 7px;font-size:24px}.hero p{font-size:12px;opacity:.85;margin:0 0 16px}.primary,.secondary,.danger{border:0;border-radius:10px;height:42px;padding:0 16px;font-weight:800;font-size:12px}.primary{background:var(--primary);color:#fff}.hero .primary{background:#fff;color:var(--primary)}.secondary{background:#edf0f6;color:#667087}.danger{background:#fff1f1;color:var(--red)}.primary:disabled{background:#cfd5e3;color:#fff;cursor:not-allowed}
+    .daily-control{margin:-4px 0 18px;border:1px solid #dde4fb;border-radius:13px;background:#f8faff;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px}.daily-control strong{font-size:12px}.daily-control span{display:block;color:var(--muted);font-size:9px;margin-top:3px}.daily-control.penalty{border-color:#f1d3d3;background:#fffafa}.daily-control.done{border-color:#cfeadf;background:#f7fcfa}
+    .grid2{display:grid;grid-template-columns:minmax(0,1.5fr) 330px;gap:18px}.card{background:#fff;border:1px solid var(--line);border-radius:15px}.card-head{height:56px;padding:0 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.card-head h3{margin:0;font-size:13px}.link{border:0;background:transparent;color:var(--primary);font-size:11px;font-weight:800}
+    .subjects-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:14px}.subject-card{border:1px solid var(--line);border-radius:12px;padding:13px;display:flex;align-items:center;gap:11px;text-align:left;background:#fff}.subject-card:hover{border-color:#cfd7fb}.subject-icon{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;font-size:20px;flex:none}.subject-card b{display:block;font-size:12px}.subject-card small{display:block;font-size:9px;color:var(--muted);margin-top:3px}.biology{background:#eafaf4}.chemistry{background:#fff3e8}.math{background:#edf1ff}.english{background:#f2edff}
+    .plan{padding:8px 14px}.plan-row{min-height:58px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:38px 1fr auto;align-items:center;gap:9px}.plan-row:last-child{border:0}.month-tag{width:38px;height:38px;border-radius:9px;background:#f5f7fb;text-align:center;padding-top:6px;font-size:8px;color:var(--muted)}.month-tag b{display:block;color:var(--ink);font-size:12px}.plan-row strong{display:block;font-size:10px}.plan-row small{font-size:8px;color:var(--muted)}.status{border-radius:20px;padding:5px 7px;font-size:8px;font-weight:800}.status.done{background:#eafaf4;color:#16845d}.status.now{background:#edf1ff;color:var(--primary)}.status.locked{background:#f1f2f5;color:#9aa2af}
+    .subject-layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px}.topics{padding:8px}.topic{width:100%;border:0;background:transparent;border-radius:10px;min-height:58px;padding:8px;display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:7px;text-align:left;color:#69748a;margin:3px 0}.topic.active{background:var(--soft);color:var(--primary)}.topic.done{color:#4e7466}.topic-num{width:28px;height:28px;border-radius:50%;border:1px solid #dde3ec;display:grid;place-items:center;font-size:9px;font-weight:800}.topic.active .topic-num{border-color:var(--primary);background:#fff}.topic b{display:block;font-size:10px}.topic small{font-size:8px;display:block;margin-top:3px}.lock{font-size:11px}
+    .lesson{padding:22px}.lesson-title{display:flex;align-items:start;justify-content:space-between;gap:10px}.lesson-title h2{margin:5px 0 8px;font-size:20px}.tag{border-radius:20px;background:#eafaf4;color:#16845d;padding:5px 8px;font-size:8px;font-weight:800}.lesson-text{font-size:11px;color:#667087;line-height:1.75}.lesson-grid{display:grid;grid-template-columns:1fr;gap:12px;margin:16px 0}.lesson-media{border:1px solid var(--line);border-radius:12px;padding:12px}.lesson-media h4{margin:0 0 8px;font-size:11px}.lesson-media iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#172038}.video-placeholder{min-height:210px;border-radius:10px;background:#f4f6fb;border:1px dashed #ccd4e4;display:grid;place-items:center;text-align:center;color:var(--muted);padding:18px;font-size:11px}.video-link-add{display:flex;gap:8px;margin-top:10px}.video-link-add input{flex:1;min-width:0;height:38px;border:1px solid var(--line);border-radius:9px;padding:0 10px;font-size:10px}.info-box{border:1px solid var(--line);border-radius:12px;padding:14px}.info-box h4{margin:0 0 8px;font-size:11px}.info-box p,.info-box li{font-size:10px;color:#69748a;line-height:1.65}.video{aspect-ratio:16/9;width:100%;border:0;border-radius:11px;background:#dfe4ee}.practice-list{display:grid;gap:7px}.practice{display:flex;align-items:start;gap:8px;font-size:10px;color:#69748a}.practice input{accent-color:var(--primary);margin-top:2px}.completion-bar{height:8px;border-radius:8px;background:#edf0f5;margin:12px 0;overflow:hidden}.completion-bar div{height:100%;background:var(--primary);width:0;transition:.25s}.lesson-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+    .video{display:block;width:100%;aspect-ratio:16/9;border-radius:11px;background:#172038;object-fit:contain}
+    .quiz,.result{display:none}.quiz.active,.result.active{display:block}.lesson.hidden{display:none}.quiz-top{display:flex;justify-content:space-between;align-items:center}.quiz-top b{font-size:12px}.question{font-size:14px;font-weight:800;margin:14px 0}.answers{display:grid;gap:8px}.answer{border:1px solid var(--line);border-radius:10px;background:#fff;padding:11px;text-align:left;font-size:11px;color:#647087}.answer.selected{border-color:var(--primary);background:var(--soft);color:var(--primary)}.answer.correct{border-color:#77cbaa;background:#edfaf5;color:#16845d}.answer.wrong{border-color:#e99c9c;background:#fff4f4;color:#b45458}
+    .score{width:104px;height:104px;border-radius:50%;background:conic-gradient(var(--green) 0 0,#edf0f5 0);margin:8px auto 12px;display:grid;place-items:center;position:relative}.score:before{content:"";position:absolute;inset:8px;border-radius:50%;background:#fff}.score div{position:relative;text-align:center}.score b{font-size:21px;display:block}.score span{font-size:8px;color:var(--muted)}.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#f7f8fb;border-radius:10px;text-align:center;padding:9px}.stat b{display:block}.stat span{font-size:8px;color:var(--muted)}.review{border:1px solid #f1dddd;background:#fffafa;border-radius:10px;padding:11px;margin-top:10px;font-size:10px;line-height:1.6}.review b{color:var(--red)}
+    .homework-layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:18px}.chat{height:530px;display:flex;flex-direction:column}.chat-head{height:56px;border-bottom:1px solid var(--line);padding:0 16px;display:flex;align-items:center;justify-content:space-between}.chat-head h3{margin:0;font-size:13px}.online{font-size:9px;color:var(--green);font-weight:800}.messages{flex:1;padding:15px;overflow:auto;display:flex;flex-direction:column;gap:10px}.message{max-width:78%;display:flex;align-items:end;gap:7px}.message.user{align-self:flex-end}.bubble{background:#f1f3f8;border-radius:11px 11px 11px 3px;padding:9px 11px;font-size:10px;line-height:1.55}.message.user .bubble{background:var(--primary);color:#fff;border-radius:11px 11px 3px 11px}.ai-avatar{width:28px;height:28px;border-radius:50%;background:#eafaf4;color:var(--green);display:grid;place-items:center;font-size:8px;font-weight:800}.chat-input{border-top:1px solid var(--line);padding:10px;display:flex;gap:7px}.chat-input input{min-width:0;flex:1;border:1px solid var(--line);border-radius:9px;padding:0 10px;font-size:10px}.chat-input button{width:40px;height:40px;border-radius:9px;border:0;display:grid;place-items:center}.attach{background:#fff;border:1px solid var(--line)!important;color:#69748a}.send{background:var(--primary);color:#fff}.task-summary{padding:12px}.task-row{display:flex;justify-content:space-between;padding:10px 2px;border-bottom:1px solid var(--line);font-size:10px}.task-row:last-child{border:0}.task-row span{color:var(--muted)}
+    .parent-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:18px}.stat-card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px}.stat-card span{font-size:9px;color:var(--muted)}.stat-card b{display:block;font-size:20px;margin-top:5px}.stat-card small{font-size:8px;color:var(--green);font-weight:800}.report-table{width:100%;border-collapse:collapse;font-size:10px}.report-table th{text-align:left;height:40px;color:#929aaa;font-size:8px;text-transform:uppercase;border-bottom:1px solid var(--line)}.report-table td{height:54px;border-bottom:1px solid var(--line)}.report-table tr:last-child td{border:0}.activity{padding:10px 14px}.activity-row{display:grid;grid-template-columns:38px 1fr auto;align-items:center;gap:9px;min-height:58px;border-bottom:1px solid var(--line)}.activity-row:last-child{border:0}.activity-row strong{font-size:10px}.activity-row span{font-size:8px;color:var(--muted)}
+    .modal{display:none;position:fixed;inset:0;background:rgba(23,32,56,.42);z-index:100;align-items:center;justify-content:center;padding:16px}.modal.open{display:flex}.modal-card{width:min(390px,100%);background:#fff;border-radius:16px;padding:22px}.modal-card h2{margin:0 0 5px;font-size:19px}.modal-card p{margin:0 0 15px;font-size:10px;color:var(--muted)}.field{width:100%;height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;margin-bottom:9px}.modal-actions{display:flex;justify-content:flex-end;gap:8px}.toast{position:fixed;right:20px;bottom:20px;background:#172038;color:#fff;border-radius:10px;padding:11px 14px;font-size:10px;z-index:120;transform:translateY(80px);transition:.25s}.toast.show{transform:none}.overlay{display:none}
+    @media(max-width:980px){.app{grid-template-columns:1fr}.sidebar{transform:translateX(-100%);transition:.25s}.sidebar.open{transform:none}.overlay.open{display:block;position:fixed;inset:0;background:rgba(23,32,56,.28);z-index:35}.main{grid-column:1}.menu-btn{display:grid}.topbar{height:64px;padding:0 16px}.content{padding:18px 16px 30px}.subject-layout{grid-template-columns:220px minmax(0,1fr)}} 
+    @media(max-width:720px){.profile-btn span{display:none}.grid2,.subject-layout,.homework-layout{grid-template-columns:1fr}.subjects-grid{grid-template-columns:1fr}.topic-card{display:none}.page-head h1{font-size:20px}.date{display:none}.hero{min-height:165px;padding:21px}.hero h2{font-size:19px}.lesson-grid{grid-template-columns:1fr}.lesson{padding:16px}.parent-stats{grid-template-columns:repeat(2,1fr)}.chat{height:500px}.report-table th:nth-child(3),.report-table td:nth-child(3){display:none}.lesson-actions{flex-direction:column-reverse}.lesson-actions button{width:100%}}
+    @media(max-width:430px){.content{padding:14px 10px 24px}.top-actions .icon-btn:first-child{display:none}.parent-stats{gap:7px}.stat-card{padding:11px}.stat-card b{font-size:17px}.subjects-grid{padding:9px}.message{max-width:88%}.lesson-title h2{font-size:17px}.stats3{gap:5px}.card-head{padding:0 12px}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="logo">B</div><b>BioLearn</b></div>
+    <div class="nav-label">ГЛАВНАЯ</div>
+    <nav class="nav">
+      <button class="active" data-page="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Главная панель</button>
+      <button data-page="subjects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>Мои предметы</button>
+      <button data-page="homework"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a4 4 0 01-4 4H8l-5 3V7a4 4 0 014-4h10a4 4 0 014 4z"/></svg>Домашние задания</button>
+      <button data-page="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M8 15c2 2 6 2 8 0"/></svg>Помощник ИИ</button>
+    </nav>
+    <div class="nav-label">КОНТРОЛЬ</div>
+    <nav class="nav"><button id="parentEntry"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a7 7 0 0114 0v2M17 11a4 4 0 015 3.9V21"/></svg>Кабинет родителя</button></nav>
+    <div class="user-mini"><div class="avatar">ДЖ</div><div><b>Джахангир Беков</b><span>ученик 6-го класса</span></div></div>
+  </aside>
+  <div class="overlay" id="overlay"></div>
+  <main class="main">
+    <header class="topbar"><button class="icon-btn menu-btn" id="menuBtn" aria-label="Меню">☰</button><div class="top-actions"><button class="icon-btn" id="topChat" aria-label="Чат ИИ">◌</button><button class="icon-btn" id="topBell" aria-label="Уведомления">♢</button><button class="profile-btn" id="topProfile"><div class="avatar">ДЖ</div><span><b>Джахангир</b><small>Ученик</small></span></button></div></header>
+    <div class="content">
+      <section class="page active" id="dashboard">
+        <div class="page-head"><div><h1>Доброе утро, Джахангир! 👋</h1><p>Ваш персональный учебный план на 12 недель</p></div><div class="date">29 ноября 2026</div></div>
+        <div class="hero"><div class="hero-text"><h2>Первый шаг к кардиологу будущего</h2><p id="dashboardSummary">Продолжайте сегодняшние занятия.</p><button class="primary" data-go="subjects">Продолжить обучение</button></div></div>
+        <div class="daily-control" id="dailyControl"></div>
+        <div class="grid2">
+          <div class="card"><div class="card-head"><h3>Мои предметы</h3><button class="link" data-go="subjects">Показать все</button></div><div class="subjects-grid" id="subjectCards"></div></div>
+          <div class="card"><div class="card-head"><h3>План на 3 месяца</h3><button class="link" data-go="subjects">Расписание</button></div><div class="plan" id="planPreview"></div></div>
+        </div>
+      </section>
+
+      <section class="page" id="subjects">
+        <div class="page-head"><div><h1>Мои предметы</h1><p>Сначала урок и практические задания, затем тест</p></div><div class="date" id="subjectDate"></div></div>
+        <div class="subject-layout">
+          <div class="card topic-card"><div class="card-head"><h3 id="topicTitle">Темы предмета</h3></div><div class="topics" id="topicList"></div></div>
+          <div class="card lesson" id="lessonCard">
+            <div id="lessonView">
+              <div class="lesson-title"><div><span class="tag" id="lessonTag">Тема</span><h2 id="lessonTitle"></h2></div><span class="tag" id="lessonPercent">0%</span></div>
+              <p class="lesson-text" id="lessonText"></p>
+              <div class="lesson-grid">
+                <div class="lesson-media"><h4>Видеоурок</h4><div id="lessonVideo"></div><button class="link" id="videoWatched" style="margin-top:8px">Я просмотрел видео</button></div>
+                <div class="info-box"><h4>Конспект и практические задания</h4><p class="lesson-text" id="lessonSummary"></p><div class="practice-list" id="practiceList"></div></div>
+              </div>
+              <div class="completion-bar"><div id="completionBar"></div></div>
+              <div class="lesson-actions"><button class="secondary" id="previousTopic">Предыдущая тема</button><button class="primary" id="startTest" disabled>Начать тест</button></div>
+            </div>
+            <div class="quiz" id="quizView"><div class="quiz-top"><b id="quizCount"></b><span class="tag">Необходимо 70%</span></div><div class="completion-bar"><div id="quizBar"></div></div><div class="question" id="questionText"></div><div class="answers" id="answers"></div><div class="lesson-actions"><button class="secondary" id="exitQuiz">Вернуться к уроку</button><button class="primary" id="nextQuestion" disabled>Следующий вопрос</button></div></div>
+            <div class="result" id="resultView"><h2 style="text-align:center;font-size:17px;margin:5px 0">Результат теста</h2><div class="score" id="scoreRing"><div><b id="scoreText">0%</b><span>Баллы</span></div></div><div class="stats3"><div class="stat"><b id="correctCount" style="color:var(--green)">0</b><span>Правильно</span></div><div class="stat"><b id="wrongCount" style="color:var(--red)">0</b><span>Неправильно</span></div><div class="stat"><b id="pointCount">0/100</b><span>Всего баллов</span></div></div><div id="errorReview"></div><div class="lesson-actions"><button class="secondary" id="retryTest">Пройти снова</button><button class="primary" id="continueTopic">Продолжить</button></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="chat">
+        <div class="page-head"><div><h1>Персональный помощник ИИ</h1><p>Напишите вопрос по уроку — система ответит</p></div></div>
+        <div class="card chat" style="height:620px"><div class="chat-head"><h3>BioLearn AI</h3><span class="online">● В сети</span></div><div class="messages" id="aiMessages"><div class="message"><div class="ai-avatar">ИИ</div><div class="bubble">Здравствуйте! Я могу помочь с уроком, формулой или вопросом теста.</div></div></div><div class="chat-input"><input id="aiInput" placeholder="Введите ваш вопрос..."><button class="send" id="aiSend" aria-label="Отправить">➤</button></div></div>
+      </section>
+
+      <section class="page" id="homework">
+        <div class="page-head"><div><h1>Группа домашних заданий</h1><p>Отправьте текст или фотографию</p></div></div>
+        <div class="homework-layout">
+          <div class="card chat"><div class="chat-head"><h3>Проверка домашнего задания</h3><span class="online">ИИ активен</span></div><div class="messages" id="homeMessages"><div class="message"><div class="ai-avatar">ИИ</div><div class="bubble">Отправьте текст или фото/PDF домашнего задания. Я проверю точность и полноту ответа.</div></div></div><div class="chat-input"><button class="attach" id="attachFile" aria-label="Прикрепить файл">＋</button><input id="homeInput" placeholder="Текст домашнего задания..."><button class="send" id="homeSend" aria-label="Отправить">➤</button></div></div>
+          <div class="card"><div class="card-head"><h3>Сегодняшний статус</h3></div><div class="task-summary" id="taskSummary"></div></div>
+        </div>
+      </section>
+
+      <section class="page" id="parent">
+        <div class="page-head"><div><h1>Контроль родителей</h1><p>Реальные показатели обучения Джахангира</p></div><button class="secondary" id="parentLogout">Выйти</button></div>
+        <div class="parent-stats" id="parentStats"></div>
+        <div class="grid2"><div class="card"><div class="card-head"><h3>Результаты тестов</h3><button class="link" id="resetProgress">Сбросить прогресс</button></div><div style="padding:0 14px"><table class="report-table"><thead><tr><th>Предмет / тема</th><th>Результат</th><th>Дата</th><th>Статус</th></tr></thead><tbody id="reportRows"></tbody></table></div></div><div class="card"><div class="card-head"><h3>Ежедневная активность</h3></div><div class="activity" id="activityRows"></div></div></div>
+        <div class="card" style="margin-top:18px"><div class="card-head"><h3>Добавить видео к теме</h3></div><div style="padding:14px;display:grid;grid-template-columns:180px 1fr 1fr auto;gap:8px" id="videoAdmin"><select class="field" id="videoSubject" style="margin:0"><option value="biology">Биология</option><option value="chemistry">Химия</option><option value="math">Математика</option><option value="english">Английский язык</option></select><select class="field" id="videoTopic" style="margin:0"></select><input class="field" id="videoLink" style="margin:0" placeholder="YouTube-ссылка или ID"><button class="primary" id="saveParentVideo">Сохранить</button></div></div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div class="modal" id="parentModal"><div class="modal-card"><h2>Кабинет родителя</h2><p>Введите PIN-код для просмотра отчётов.</p><input class="field" id="parentPin" type="password" inputmode="numeric" maxlength="8" placeholder="PIN-код"><div class="modal-actions"><button class="secondary" id="closeParent">Отмена</button><button class="primary" id="loginParent">Войти</button></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const subjects={
+ biology:{name:'Биология',icon:'♥',theme:'biology',video:'https://www.youtube.com/embed/UMnKSRzOcKQ',topics:[
+  ['Hujayra tuzilishi','Hujayra barcha tirik organizmlar tuzilish va hayotiy faoliyat birligi hisoblanadi. Yadro DNKni saqlaydi, sitoplazma hujayra muhitini tashkil qiladi, membrana esa moddalar almashinuvini tartibga soladi.','Hujayra yadrosi DNKni saqlaydi; membrana himoya qiladi.',['Yadro vazifasini yozing','Sitoplazmaning ahamiyatini tushuntiring','Hujayra membranasini aniqlang']],
+  ['To‘qima va organlar','Bir xil vazifani bajaradigan hujayralar to‘qima hosil qiladi. Bir necha to‘qimalarning uyushishi organ, organlarning birlashishi esa tizimni tashkil qiladi.','Hujayralar → to‘qima → organ → tizim',['To‘qima nima?','Organ va tizim farqini yozing','4 ta organ nomini sanang']],
+  ['Yurak anatomiyasi','Yurak to‘rtta bo‘lmadan iborat: o‘ng va chap bo‘lmacha, o‘ng va chap qorinchasi. Qorinchalar qonni katta hajmda haydaydi.','Yurak: 2 bo‘lmacha, 2 qorinchadan iborat.',['Yurak bo‘lmalarini yozing','Qorincha vazifasini tushuntiring','Alveola va kapillyar farqini yozing']],
+  ['Qon aylanishi','Katta va kichik qon aylanish doirasi mavjud. Kislorodsiz qon o‘ng qorincha orqali o‘pkaga, kislorodli qon chap qorincha orqali aortaga o‘tadi.','Yurakdan o‘pka va tanaga ikki aylanish yo‘nalishi bor.',['Kichik aylanishni tavsiflang','Aorta vazifasini yozing','Kapillyarlar qanday yordam beradi?']],
+  ['Nafas almashinuvi','O‘pka alveolalarida kislorod va karbonat angidrid gazlari almashinadi. Nafas havodan kislorod qabul qilish, to‘qimalar esa energiya hosil qilish uchun kisloroddan foydalanadi.','Alveolada gaz almashinuvi diffuziya bilan sodir bo‘ladi.',['Alveola tuzilishini yozing','Diffuziya nima?','Nafasning 3 bosqichini ayting']],
+  ['Ovqat hazmi','Hazm tizimi ovqatni maydalash, singdirish va foydasiz moddalarni chiqarishga yordam beradi. Oshqozon shirasi oqsillarni, tuz bezining fermentlari esa yuvishga yordam beradi.','Hazm: fiziologik va kimyoviy jarayondir.',['Hazm bosqichlarini yozing','Oshqozon vazifasi','Ferment nima?']],
+  ['Asab tizimi','Markaziy asab tizimi miya va orqa miyadan iborat. Periferik asab tizimi esa tanani boshqaradigan nervlardan tashkil topgan.','Retseptorlar ta’sirni nerv impulsi sifatida uzatadi.',['Miya vazifasi','Retseptor nima?','Refleks yo‘lini yozing']],
+  ['Endokrin sistema','Bezlar gormon ajratadi. Gormonlar qon oqimi bilan kerakli organlarga yetadi va metabolizm, o‘sish hamda ruhiy holatni tartibga soladi.','Gormon — qon orqali ta’sir qiluvchi kimyoviy xabar.',['Gormon nima?','Ichki sekretsiyani tushuntiring','Bir bez nomini yozing']],
+  ['Qon tarkibi','Qon to‘rt asosiy qismdan iborat: eritrotsitlar kislorod, leykotsitlar himoya, trombotsitlar qon ivishi, plazma esa suyuqlik transportini ta‘minlaydi.','Qon hujayralari alohida vazifaga ega.',['Erirtrotsit vazifasi','Leykotsit nima qiladi?','Plazmada nima bor?']],
+  ['Nerv va mushak','Mushak qisqarishi harakatni ta‘minlaydi. Neyromotor birikma nerv impulsini mushak hujayrasiga uzatadi.','Skelet mushaklari miya buyrug‘i bilan harakat qiladi.',['Mushak turlarini sanang','Nerv impulsini tushuntiring','Tendon vazifasi']],
+  ['Immunitet','Immun sistemasi organizmni mikroblardan himoya qiladi. Oqsil antitelolar begona zarrachalarni yuvadi yoki neytrallaydi.','Birlamchi va ikkilamchi immun javob farqlanadi.',['Antiteloni tushuntiring','Vaksina nima qiladi?','Leykotsitning rolini yozing']],
+  ['Bolalar kardiologiyasi','Kardiolog yurak va qon tomir kasalliklarini o‘rganadi. Yurak urishi, qon bosimi va qonda kislorod darajasini kuzatish tibbiy diagnostikaning asosi hisoblanadi.','Kelajak kardiologi anatomiya va fiziologiyani mukammal biladi.',['Puls nima?','Qon bosimi nima?','Kardiolog qaysi kasalliklarni davolaydi?']]
+ ]},
+ chemistry:{name:'Химия',icon:'⚗',theme:'chemistry',video:'https://www.youtube.com/embed/x3MZxqyXcAs',topics:[
+  ['Modda va agregat holati','Modda massa va hajmga ega. Qattiq, suyuq va gaz holatlari partikullar harakati va o‘zaro ta’sir bilan farqlanadi.','Holat o‘zgarishi — fizik jarayon.','Partikulalar harakatini tushuntiring','Sublimatsiyani misol bilan yozing','Qattiq holat xususiyati'],
+  ['Atom tuzilishi','Atom proton, neytron va elektrondan iborat. Proton va neytron yadroda, elektronlar esa energetik sathlarda joylashadi.','Atom raqami protonlar soniga teng.','Atom zarralarini sanang','Proton nima beradi?','Ion nima?'],
+  ['Kimyoviy elementlar','Element bir xil proton sonli atomlardan iborat. Davriy jadval tartibli o‘rganishni osonlashtiradi.','Davriy jadvalda guruh va davr bor.','Metall va metallmas farqi','Bir elementga misol','Guruh nima?'],
+  ['Kimyoviy bog‘lanish','Atomlar valentlig elektronlar bilan bog‘lanadi. Ion bog‘lanish elektron uzatish, kovalent bog‘lanish elektron bo‘lishishga asoslanadi.','Bog‘lanish moddani barqaror qiladi.','Ion bog‘lanishni yozing','Kovalent bog‘lanishni tushuntiring','Suzuvchilikni misol qiling'],
+  ['Molekula va formulalar','Kimyoviy formulada element belgisi va atomlar soni ko‘rsatiladi: H2O — 2 vodorod, 1 kislorod.','H2O molekulasi uchta atomdan iborat.','H2SO4 elementlarini sanang','Fe2O3 tarkibini yozing','Molekula nima?'],
+  ['Kimyoviy reaksiyalar','Reaksiyada moddalar boshlang‘ich modda va mahsulotga ajraladi. Massa saqlanish qonuni formula har ikki tomonda teng ekanini talab qiladi.','Koeffitsiyentlar atom sonini tenglashtiradi.','Tenglama tenglashtiring','Massa saqlanish qonuni','Yangi modda ajralishiga misol'],
+  ['Okislanish va tiklanish','Elektron beruvchi oksidlanadi, elektron qabul qiluvchi tiklanadi.','Oxidlanish elektron yo‘qotishdir.','Elektronni ayting','Redoksni misol bilan yozing','Rang o‘zgarishini kuzating'],
+  ['Asid, asos, tuz','Asid H+ beradi, asos OH− beradi. Neytrallanishda suv va tuz hosil bo‘lishi mumkin.','pH 7 neytral, <7 kislotali, >7 ishqoriy.','pH nima?','Asid masala','Neytrallanish tenglamasi'],
+  ['Eritmalar','Eritma erituvchi va erigan modda hosil qiladi. Konsentratsiya erigan modda miqdorini ifodalaydi.','Suv ko‘p eritmalarda erituvchi.','Eritma komponentlari','Qovushqoqlik xususiyati','To‘yingan eritma nima?'],
+  ['Gazlar','Gaz molekulalari tez harakat qiladi va idish hajmini egallaydi. Temperatur ortsa, gaz bosimi yoki hajmi ortadi.','Gazlarning xatti-harakatini kinetik nazariya tushuntiradi.','Bosim nima?','Temperatur ta’siri','Gaz hajmini misol bilan yozing'],
+  ['Metallar','Metallar elektr va issiqlik yaxshi o‘tkazadi. Temir, mis, alyuminiy kundalik texnikada ko‘p ishlatiladi.','Korroziya metalning oksidlanishi.','Metall xossasi','Alyuminiy qayerda?','Koroziyani kamaytirish'],
+  ['Kimyoni sog‘liqda qo‘llash','Dori tarkibidagi moddalar kimyoviy reaksiyalar asosida organizmga ta’sir qiladi. Dozani oshirmaslik xavfsizlik talabidir.','Dorilar retsept bo‘yicha olinadi.','Dori formulasi nima?','Doza nima?','Kimyoviy xavfsizlik qoidasi']]
+},
+math:{name:'Математика',icon:'⌗',theme:'math',video:'https://www.youtube.com/embed/NybHckSEQBI',topics:[
+  ['Natural sonlar','Natural sonlar 1,2,3,... kabi tartiblangan musbat sonlardir.','Nol natural sonlar ichiga ba’zan kiritiladi.','Natural son ta’rifi','Eng kichik natural son','100 dan keyingi son'],
+  ['Kasr sonlar','Kasr butunning qismini bildiradi. 3/4 sonida 3 surat, 4 maxraj.','Kasrni kengaytirish yoki qisqartirish mumkin.','Kasr qismlari','1/2 ni toping','Kasrni soddalashtiring'],
+  ['O’nli kasrlar','O’nli kasr o‘nlik pozitsiyalarga asoslanadi. Verguldan keyingi raqamlar butun qismini emas, qismni bildiradi.','0,25 = 25/100.','0,5 ni kasr qiling','Vergul o‘rnini tushuntiring','2,75 qiymatini toping'],
+  ['Foizlar','Foiz butunning yuzdan bir qismini bildiradi. 25% = 25/100.','Foiz, kasr va o’nli kasr bir qiymatning ko‘rinishidir.','50% nimaga teng?','Narxni 10% kamaytiring','Foiz formulasi'],
+  ['Algebraik ifodalar','Algebraik ifodada son, o‘zgaruvchi va amallar mavjud. x+5 ifodasi x ga 5 qo‘shishni bildiradi.','Bir xil o‘zgaruvchilarni birlashtirish mumkin.','O‘zgaruvchini yozing','2x+3x yig‘indi','Ifoda qiymatini toping'],
+  ['Tenglama','Tenglama ikkala tomonda bir xil qiymatli ifodalar tengligini ko‘rsatadi. Tenglamani yechish o‘zgaruvchi qiymatini topadi.','Ikkala tomon bir xil amal bilan o‘zgartiriladi.','x+4=10 yeching','Tenglama nima?','Tekshirish usuli'],
+  ['Proportsiya','Ikki nisbat teng bo‘lsa, ular proporsiyani hosil qiladi. To‘g‘ri proporsiyada biri ortsa, ikkinchisi ham ortadi.','x/5 = 4/10 bu proporsiya.','nisbatni yozing','3/4 = x/8 yeching','to‘g‘ri proporsiya misoli'],
+  ['Geometrik figuralar','Uchburchak, to‘rtburchak va doira asosiy tekis figuralar. Perimetr cheti yig‘indisi, yuz esa ichki maydondir.','Kvadratning 4 tomoni teng.','Kvadrat yuzasi','Doira radiusi','Perimetri toping'],
+  ['Uchburchak','Uchburchak ichki burchaklar yig‘indisi 180° ga teng. Teng yonli uchburchakda asos burchaklari teng.','Pifagor teoremasi faqat to‘g‘ri burchakli uchburchakka ishlaydi.','Burchaklar yig‘indisi','Pifagor formulasi','Teng tomonli uchburchak'],
+  ['Akslantirish','O‘qlar bo‘yicha koordinatalar nuqtaning tekislikdagi o‘rnini ko‘rsatadi. x – gorizontal, y – vertikal.','Koordinata (x,y) shaklida yoziladi.','(3,2) nuqtasi','X o‘qi nima?','Simmetriya misoli'],
+  ['O‘lchov va statistika','O‘rtacha barcha qiymatlar yig‘indisini soniga bo‘lish orqali topiladi. Mediana tartiblangan sonlar o‘rtasi.','Moda eng ko‘p uchrovchi qiymat.','O‘rtacha hisoblang','Mediana toping','Moda nima?'],
+  ['Sog‘liq statistikasidagi hisob','Kardiologiyada foiz, o‘rtacha puls va qon bosimi kabi ko‘rsatkichlar arifmetika yordamida tahlil qilinadi.','Bir birlikni ortiqcha qabul qilish xavfli.','Puls o‘rtachasini hisoblang','Qon bosimini solishtiring','Statistik ma’lumotni tushuntiring']]
+},
+english:{name:'Английский язык',icon:'A',theme:'english',video:'https://www.youtube.com/embed/9hZX2M9x1TQ',topics:[
+  ['Present Simple','Present Simple kundalik odat, fakt va doimiy holatlarni tasvirlaydi: I study, She studies.','Uchinchi shaxs birlikda fe’lga -s qo‘shiladi.','Study fe’lini I bilan','He bilan gap tuzing','Future emasini tushuntiring'],
+  ['Present Continuous','Present Continuous hozir ro‘y berayotgan harakatni ko‘rsatadi: am/is/are + verb-ing.','Hozirgi kadrga nisbatan ishlatiladi.','I am studying yozing','She is nima qiladi?','Oddiy present bilan farq'],
+  ['Past Simple','Past Simple tugagan o‘tgan zamon harakatini bildiradi: watched, went.','Doimiy fe’llarda -ed qo‘llanadi.','Yesterday bilan gap','Went fe’lining ma’nosi','To be o‘tmishi'],
+  ['Future Simple','Future Simple kelajak qaror va taxminlarni bildiradi: will go, shall.','be going to oldindan rejalashtirilgan ishga ishlatiladi.','I will study yozing','Tomorrow bilan savol','Going to gap'],
+  ['Body organs vocabulary','Heart, lungs, brain, liver, stomach anatomiyani tasvirlash uchun ishlatiladi.','Heart yurak, lungs o‘pkalarni bildiradi.','5 organ yozing','Heart jumlada','Doctor kim?'],
+  ['Prepositions','At vaqt va joy, in yopiq joy, on sirt uchun ishlatiladi.','Preposition fe’l bilan emas, odatda joyni ifodalaydi.','on Monday yozing','in the room gap','at 5 o’clock'],
+  ['Comparatives','Qisqa sifatga -er, uzun sifatga more qo‘shiladi: bigger, more important.','Comparison uchun than ishlatiladi.','Tall comparative','Good irregular','than gapida'],
+  ['Superlatives','Eng yuqori daraja -est yoki the most bilan hosil qilinadi.','The bilan superlative ishlatiladi.','Tallest yozing','The most important','Best irregular'],
+  ['Medical dialogue','Doctor: “What are your symptoms?” Student: “I have a headache.”','Symptoms kasallik alomatlari.','A question ask','Headache definition','A dialogue write'],
+  ['Reading comprehension','Matnni o‘qib, asosiy fikr, tafsilot va so‘z ma’nosini aniqlang.','Birinchi sarlavhani o‘qing.','Main idea','Find 3 details','Unknown word infer'],
+  ['Writing a report','Hisobot kirish, asosiy ma’lumot va xulosa qismlaridan iborat.','Aniq ma’lumot va bog‘lovchilardan foydalaning.','Opening sentence','Main section','Conclusion'],
+  ['Health presentation','Sog‘lom turmush, to‘g‘ri ovqatlanish, sport va uyqu haqida 2 daqiqalik taqdimot tayyorlang.','Har bir slayd bitta asosiy g‘oyani ko‘rsatadi.','Title','3 advice','Closing']]
+}};
+const ruTitles={
+ biology:['Строение клетки','Ткани и органы','Анатомия сердца','Кровообращение','Дыхание','Пищеварение','Нервная система','Эндокринная система','Состав крови','Нерв и мышца','Иммунитет','Детская кардиология'],
+ chemistry:['Вещества и состояния','Строение атома','Химические элементы','Химическая связь','Молекулы и формулы','Химические реакции','Окисление и восстановление','Кислоты, основания и соли','Растворы','Газы','Металлы','Химия в здравоохранении'],
+ math:['Натуральные числа','Дроби','Десятичные дроби','Проценты','Алгебраические выражения','Уравнения','Пропорции','Геометрические фигуры','Треугольник','Координатная плоскость','Измерения и статистика','Статистика в здоровье'],
+ english:['Present Simple','Present Continuous','Past Simple','Future Simple','Слова о органах тела','Предлоги','Сравнительная степень','Превосходная степень','Медицинский диалог','Понимание текста','Написание отчёта','Презентация о здоровье']
+};
+const ruLessons={
+ biology:'Изучите основные понятия темы, её связь с работой организма и практическое применение в кардиологии.',
+ chemistry:'Изучите свойства вещества и объясните наблюдаемый химический процесс простыми примерами.',
+ math:'Разберите правило, запишите формулу и примените её для решения практической задачи.',
+ english:'Изучите правило, запомните ключевые слова и составьте короткий пример на английском языке.'
+};
+const stateDefault={progress:{},testResults:{},homework:[],activity:[],customVideos:{},study:{daily:{},penalty:0,recoveryMinutes:0}};
+let state=loadState(),activeSubject='biology',activeTopic=0,quizIndex=0,answers=[],selected=null,videoSeen=false;
+function loadState(){try{const saved=JSON.parse(localStorage.getItem('biolearn_state')||'{}');return {...stateDefault,...saved,study:{...stateDefault.study,...(saved.study||{})}}}catch(e){return {...stateDefault}}}
+function saveState(){localStorage.setItem('biolearn_state',JSON.stringify(state));renderAll()}
+function escapeHTML(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML}
+function openPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('sidebar').classList.remove('open');document.getElementById('overlay').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>openPage(b.dataset.page)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>openPage(b.dataset.go)));
+document.getElementById('menuBtn').onclick=()=>{document.getElementById('sidebar').classList.add('open');document.getElementById('overlay').classList.add('open')};document.getElementById('overlay').onclick=()=>{document.getElementById('sidebar').classList.remove('open');document.getElementById('overlay').classList.remove('open')};
+
+function topicKey(subject,index){return subject+'-'+index}
+function practiceForTopic(topic){return ['Запишите основную концепцию темы','Приведите практический пример','Объясните, для чего используется это знание']}
+function topicProgress(subject,index){return state.progress[topicKey(subject,index)]||{text:false,video:false,practice:[false,false,false]}}
+function isUnlocked(subject,index){if(index===0)return true;const prev=state.testResults[topicKey(subject,index-1)];return prev&&prev.percent>=70}
+function completedCount(subject){let n=0;for(let i=0;i<subjects[subject].topics.length;i++){if(state.testResults[topicKey(subject,i)]&&state.testResults[topicKey(subject,i)].percent>=70)n++}return n}
+function renderSubjects(){
+ const cards=document.getElementById('subjectCards');cards.innerHTML='';
+ Object.entries(subjects).forEach(([key,s])=>{const done=completedCount(key);const c=document.createElement('button');c.className='subject-card';c.innerHTML=`<div class="subject-icon ${s.theme}">${s.icon}</div><div><b>${s.name}</b><small>${done}/12 тем завершено</small></div>`;c.onclick=()=>{activeSubject=key;openSubjectLesson(activeTopic);openPage('subjects')};cards.appendChild(c)});
+ const plan=document.getElementById('planPreview');plan.innerHTML='';
+ [[1,'Биология','Органы'],[2,'Химия','Вещества'],[3,'Математика','Числа'],[6,'Все предметы','Кровь и формулы']].forEach((p,i)=>{plan.innerHTML+=`<div class="plan-row"><div class="month-tag">МЕСЯЦ<b>${p[0]}</b></div><div><strong>${p[1]}</strong><small>${p[2]}</small></div><span class="status ${i===0?'now':'done'}">${i===0?'Текущий':'План'}</span></div>`});
+}
+function openSubjectLesson(index){activeTopic=index;renderTopicList();renderLesson();document.getElementById('lessonView').style.display='block';document.getElementById('quizView').classList.remove('active');document.getElementById('resultView').classList.remove('active')}
+const exactVideoIds={
+ 'biology-0':'_jBOxAXpfLw','biology-1':'Tws5Ca9UlCA','biology-2':'uwygzUujfKI','biology-3':'MhDOHTJ77uU',
+ 'biology-4':'0zjkdhnL_jw','biology-5':'snmgXaYdhj8','biology-6':'ZdtSX2QgPmg','biology-7':'R9ajPxbAq50',
+ 'biology-8':'OReVLKNO7Kw','biology-9':'VR9gwFJu96w','biology-10':'Kw40yhKzyEs','biology-11':'ojpfFpNF0uc',
+ 'chemistry-0':'BIn8MYl2mO4','chemistry-1':'C58tHp7F1xQ','chemistry-2':'RQGXQZau2Sc','chemistry-3':'f2m1UdeVHuI',
+ 'chemistry-4':'JW-iU4WUPok','chemistry-5':'Ckyin4Q23cw','chemistry-6':'blWe9oWBFHE','chemistry-7':'t1WKC2OqqrU',
+ 'chemistry-8':'oD-UcCJrZ8g','chemistry-9':'hbOuUCDlc7o','chemistry-10':'9OcFOvBy7B4','chemistry-11':'W1ydV2Jb9ok',
+ 'math-0':'JVzytYv08vI','math-1':'hc5hooZIidI','math-2':'H0AKeBdM_Ag','math-3':'tnh4ei7LPrg',
+ 'math-4':'9uSshpdx-mk','math-5':'UuylekLoVjw','math-6':'wRZX_z_eNQo','math-7':'76AfuPlFdDA',
+ 'math-8':'GAQToKGDd6o','math-9':'_i1RccbiOl8','math-10':'eBK8xdQ1b-Y','math-11':'RozI84k3ugw',
+ 'english-0':'purILh7W73Y','english-1':'dMzW3l4itko','english-2':'Afpz6k-XpYQ','english-3':'IYMMRtI6qMU',
+ 'english-4':'bd2UPQMSa8Q','english-5':'UC4NrhFd77k','english-6':'tOGddFU5wos','english-7':'02MIC5w0ZiI',
+ 'english-8':'dD9GaAqXYgw','english-9':'Mk5NPin3ZUA','english-10':'QCsyb_4wd7w','english-11':'E9gmv3yA8uA'
+};
+function extractYouTubeId(value){
+ value=(value||'').trim();
+ if(/^[_A-Za-z0-9-]{6,}$/.test(value))return value;
+ const match=value.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([_A-Za-z0-9-]+)/);
+ return match?match[1]:null;
+}
+function renderVideo(){
+ const key=topicKey(activeSubject,activeTopic);
+ const id=(state.customVideos&&state.customVideos[key])||exactVideoIds[key];
+ const box=document.getElementById('lessonVideo');
+ if(id){
+  box.innerHTML=`<iframe src="https://www.youtube.com/embed/${id}" title="Видеоурок" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+ }else{
+  box.innerHTML=`<div class="video-placeholder"><div><b>Видео для этой темы пока не добавлено</b><br><span style="margin-top:6px;display:inline-block">Администратор может вставить YouTube-ссылку ниже</span><div class="video-link-add"><input id="videoUrlInput" placeholder="YouTube-ссылка или ID"><button class="primary" id="saveVideoUrl">Добавить</button></div></div></div>`;
+  document.getElementById('saveVideoUrl').onclick=()=>{const input=document.getElementById('videoUrlInput');const videoId=extractYouTubeId(input.value);if(!videoId){toast('Введите корректную YouTube-ссылку или ID');return}state.customVideos=state.customVideos||{};state.customVideos[key]=videoId;saveState();renderLesson();toast('Видео добавлено')};
+ }
+}
+function renderTopicList(){
+ const s=subjects[activeSubject];document.getElementById('topicTitle').textContent='Темы: '+s.name;const list=document.getElementById('topicList');list.innerHTML='';
+ s.topics.forEach((t,i)=>{const unlocked=isUnlocked(activeSubject,i);const result=state.testResults[topicKey(activeSubject,i)];const title=ruTitles[activeSubject][i];const b=document.createElement('button');b.className='topic '+(i===activeTopic?'active ':'')+(result&&result.percent>=70?'done':'');b.innerHTML=`<span class="topic-num">${result&&result.percent>=70?'✓':i+1}</span><span><b>${title}</b><small>${!unlocked?'Откроется после теста':result&&result.percent>=70?result.percent+'% — завершено':'Доступно сейчас'}</small></span><span class="lock">${unlocked?'':'🔒'}</span>`;b.onclick=()=>{if(!isUnlocked(activeSubject,i)){toast('Сначала пройдите предыдущий тест минимум на 70%')}else openSubjectLesson(i)};list.appendChild(b)});
+}
+function renderLesson(){
+ const s=subjects[activeSubject],t=s.topics[activeTopic],p=topicProgress(activeSubject,activeTopic);document.getElementById('subjectDate').textContent=s.name+' • тема '+(activeTopic+1);
+ document.getElementById('lessonTag').textContent=s.name+' • тема '+(activeTopic+1);document.getElementById('lessonTitle').textContent=ruTitles[activeSubject][activeTopic];document.getElementById('lessonText').textContent=ruLessons[activeSubject];
+ renderVideo();
+ document.getElementById('lessonSummary').textContent=t[1]+' '+t[2];
+ const donePractice=p.practice.filter(Boolean).length;const base=p.video?1:0;const percent=Math.round((base+donePractice)/4*100);document.getElementById('lessonPercent').textContent=percent+'%';
+ const practice=document.getElementById('practiceList');practice.innerHTML='';
+ practiceForTopic(t).forEach((task,i)=>{const label=document.createElement('label');label.className='practice';const check=document.createElement('input');check.type='checkbox';check.checked=!!p.practice[i];check.onchange=()=>{const pp=topicProgress(activeSubject,activeTopic);pp.practice[i]=check.checked;state.progress[topicKey(activeSubject,activeTopic)]=pp;saveState();renderLesson();};label.appendChild(check);label.appendChild(document.createTextNode(task));practice.appendChild(label)});
+ document.getElementById('videoWatched').textContent=p.video?'Видео просмотрено ✓':'Я просмотрел видео';document.getElementById('videoWatched').className=p.video?'link':'secondary';
+ const cp=(p.video?1:0)+donePractice;document.getElementById('completionBar').style.width=(cp/4*100)+'%';document.getElementById('startTest').disabled=!(p.video&&donePractice===3);
+ document.getElementById('previousTopic').onclick=()=>{if(activeTopic>0)openSubjectLesson(activeTopic-1)};
+}
+document.getElementById('videoWatched').onclick=()=>{const p=topicProgress(activeSubject,activeTopic);p.video=true;state.progress[topicKey(activeSubject,activeTopic)]=p;saveState();renderLesson();toast('Видеоурок отмечен как просмотренный')};
+const mathQuestions=[
+ [
+  {q:'Какое число является наименьшим натуральным числом?',a:['0','1','2','-1'],c:1,e:'Наименьшее натуральное число — 1.'},
+  {q:'Какое действие выполняется первым: 25 + 15 * (10 - 6)?',a:['Сложение','Умножение','Вычитание в скобках','Деление'],c:2,e:'Сначала выполняют действие в скобках.'}
+ ],
+ [
+  {q:'Чему равна сумма 1/4 + 1/2?',a:['2/6','3/4','1/6','2/4'],c:1,e:'1/2 = 2/4, поэтому 1/4 + 2/4 = 3/4.'},
+  {q:'Как называется число над чертой дроби?',a:['Знаменатель','Числитель','Множитель','Делитель'],c:1,e:'Число над дробной чертой называется числителем.'}
+ ],
+ [
+  {q:'Запишите 7/100 в виде десятичной дроби:',a:['0,7','0,07','0,007','7,0'],c:1,e:'7/100 = 0,07.'},
+  {q:'Чему равно 2,5 + 1,35?',a:['1,60','3,40','3,85','3,8'],c:2,e:'2,50 + 1,35 = 3,85.'}
+ ],
+ [
+  {q:'Сколько процентов составляет половина целого?',a:['20%','25%','50%','100%'],c:2,e:'Половина целого составляет 50%.'},
+  {q:'Сколько мл лекарства в 200 мл раствора с концентрацией 10%?',a:['10 мл','20 мл','50 мл','2 мл'],c:1,e:'200 * 10 / 100 = 20 мл.'}
+ ],
+ [
+  {q:'Найдите 3x + 5 при x = 4:',a:['12','39','17','15'],c:2,e:'3 * 4 + 5 = 12 + 5 = 17.'},
+  {q:'Упростите 7a + 3a - 2a:',a:['10a','12a','8a','6a'],c:2,e:'Коэффициенты дают 7 + 3 - 2 = 8.'}
+ ],
+ [
+  {q:'Решите уравнение 2x + 6 = 18:',a:['x = 12','x = 6','x = 9','x = 24'],c:1,e:'2x = 12, значит x = 6.'},
+  {q:'Как называется значение переменной, превращающее уравнение в верное равенство?',a:['Слагаемое','Коэффициент','Корень уравнения','Знаменатель'],c:2,e:'Такое значение называется корнем уравнения.'}
+ ],
+ [
+  {q:'Найдите x: x / 4 = 15 / 20:',a:['x = 5','x = 3','x = 4','x = 6'],c:1,e:'По основному свойству пропорции x = 4 * 15 / 20 = 3.'},
+  {q:'В чём заключается основное свойство пропорции?',a:['Сумма крайних равна сумме средних','Произведение крайних равно произведению средних','Разность крайних равна средним','Все члены равны'],c:1,e:'Крайние и средние члены пропорции имеют равные произведения.'}
+ ],
+ [
+  {q:'Чему равна площадь прямоугольника 6 см на 8 см?',a:['14 см²','28 см²','48 см²','24 см²'],c:2,e:'Площадь равна 6 * 8 = 48 см².'},
+  {q:'Как называется отрезок от центра окружности до точки на окружности?',a:['Диаметр','Хорда','Радиус','Дуга'],c:2,e:'Это отрезок называется радиусом.'}
+ ],
+ [
+  {q:'Чему равна сумма углов треугольника?',a:['90°','180°','360°','270°'],c:1,e:'Сумма внутренних углов треугольника равна 180°.'},
+  {q:'Как называется треугольник, у которого все стороны равны?',a:['Прямоугольный','Разносторонний','Равносторонний','Тупоугольный'],c:2,e:'Треугольник с равными сторонами называется равносторонним.'}
+ ],
+ [
+  {q:'Как называется горизонтальная ось X?',a:['Ось ординат','Ось абсцисс','Начало координат','Ось симметрии'],c:1,e:'Горизонтальная ось называется осью абсцисс.'},
+  {q:'В какой четверти находится точка A(3; 5)?',a:['I четверть','II четверть','III четверть','IV четверть'],c:0,e:'При положительных x и y точка находится в I четверти.'}
+ ],
+ [
+  {q:'Найдите среднее арифметическое 4, 6, 8, 10:',a:['6','7','8','28'],c:1,e:'Сумма чисел 28, а 28 / 4 = 7.'},
+  {q:'Как называется число, встречающееся в ряду чаще всего?',a:['Медиана','Размах','Мода','Среднее'],c:2,e:'Такое число называется модой ряда.'}
+ ],
+ [
+  {q:'Чему равна мода ряда 72, 70, 74, 72, 72?',a:['70','72','74','71'],c:1,e:'Число 72 встречается чаще всего.'},
+  {q:'Чему равен размах температур 36,6°, 38,2°, 37,4°?',a:['0,8°C','1,6°C','1,2°C','2,0°C'],c:1,e:'38,2 - 36,6 = 1,6°C.'}
+ ]
+];
+const biologyQuestions=[
+ [
+  {q:'Какой органоид называют «энергетической станцией» клетки?',a:['Рибосома','Митохондрия','Ядро','Лизосома'],c:1,e:'Митохондрия вырабатывает АТФ — основной источник энергии клетки.'},
+  {q:'Где в эукариотической клетке хранится ДНК?',a:['В цитоплазме','В мембране','В ядре','В вакуоли'],c:2,e:'У эукариот ДНК хранится в ядре клетки.'}
+ ],
+ [
+  {q:'Сколько основных типов тканей выделяют в организме человека?',a:['2','3','4 — эпителиальная, соединительная, мышечная, нервная','6'],c:2,e:'В организме человека выделяют четыре основных типа тканей.'},
+  {q:'К какому типу ткани относится кровь?',a:['Эпителиальная','Мышечная','Соединительная','Нервная'],c:2,e:'Кровь относится к жидкой разновидности соединительной ткани.'}
+ ],
+ [
+  {q:'Из скольких камер состоит сердце человека?',a:['Из двух','Из трёх','Из четырёх: 2 предсердия и 2 желудочка','Из пяти'],c:2,e:'Сердце человека состоит из двух предсердий и двух желудочков.'},
+  {q:'Как называется клапан между левым предсердием и левым желудочком?',a:['Трёхстворчатый','Двустворчатый (митральный)','Аортальный','Лёгочный'],c:1,e:'Между левым предсердием и левым желудочком находится митральный клапан.'}
+ ],
+ [
+  {q:'В какой камере сердца начинается большой круг кровообращения?',a:['В правом предсердии','В правом желудочке','В левом желудочке','В левом предсердии'],c:2,e:'Большой круг начинается из левого желудочка через аорту.'},
+  {q:'Какие сосуды несут кровь от сердца к органам?',a:['Вены','Артерии','Капилляры','Лимфатические сосуды'],c:1,e:'Артерии несут кровь от сердца к органам и тканям.'}
+ ],
+ [
+  {q:'Где в лёгких происходит газообмен с кровью?',a:['В трахее','В бронхах','В альвеолах','В гортани'],c:2,e:'Газообмен происходит в альвеолах лёгких.'},
+  {q:'Какой газ поглощает организм и какой выделяет?',a:['Поглощает углекислый газ, выделяет кислород','Поглощает кислород, выделяет углекислый газ','Поглощает азот, выделяет кислород','Поглощает водород, выделяет азот'],c:1,e:'Организм поглощает кислород и выделяет углекислый газ.'}
+ ],
+ [
+  {q:'Где происходит основное всасывание питательных веществ в кровь?',a:['В желудке','В тонком кишечнике','В толстом кишечнике','В пищеводе'],c:1,e:'Основное всасывание питательных веществ происходит в тонком кишечнике.'},
+  {q:'Какая кислота входит в состав желудочного сока?',a:['Серная','Соляная','Уксусная','Лимонная'],c:1,e:'Желудочный сок содержит соляную кислоту.'}
+ ],
+ [
+  {q:'Что входит в центральную нервную систему?',a:['Только головной мозг','Нервы и нервные узлы','Головной и спинной мозг','Только спинной мозг'],c:2,e:'Центральная нервная система состоит из головного и спинного мозга.'},
+  {q:'Как называется главная клетка нервной системы?',a:['Эритроцит','Миоцит','Нейрон','Лейкоцит'],c:2,e:'Основной структурной и функциональной единицей нервной системы является нейрон.'}
+ ],
+ [
+  {q:'Как называются вещества желез внутренней секреции, попадающие в кровь?',a:['Ферменты','Гормоны','Витамины','Антитела'],c:1,e:'Гормоны выделяются железами внутренней секреции и разносятся кровью.'},
+  {q:'Какая железа является «дирижёром» эндокринной системы?',a:['Щитовидная железа','Надпочечники','Гипофиз','Поджелудочная железа'],c:2,e:'Гипофиз управляет работой многих желез и находится в головном мозге.'}
+ ],
+ [
+  {q:'Какие клетки крови переносят кислород ко всем органам?',a:['Лейкоциты','Тромбоциты','Эритроциты','Лимфоциты'],c:2,e:'Эритроциты содержат гемоглобин и транспортируют кислород.'},
+  {q:'Какие клетки отвечают за свёртывание крови при порезах?',a:['Эритроциты','Тромбоциты','Лейкоциты','Плазма'],c:1,e:'Тромбоциты участвуют в образовании кровяного сгустка.'}
+ ],
+ [
+  {q:'Как называется сердечная мышца?',a:['Эпикард','Миокард','Эндокард','Перикард'],c:1,e:'Миокард — мышечный слой стенки сердца.'},
+  {q:'С помощью чего скелетные мышцы прикрепляются к костям?',a:['Связок','Сухожилий','Хрящей','Нервов'],c:1,e:'Скелетные мышцы прикрепляются к костям сухожилиями.'}
+ ],
+ [
+  {q:'Какие клетки крови защищают организм от вирусов и бактерий?',a:['Эритроциты','Тромбоциты','Лейкоциты','Остеоциты'],c:2,e:'Лейкоциты обеспечивают защиту организма от инфекций.'},
+  {q:'Какой иммунитет формируется после введения вакцины?',a:['Врожденный','Искусственный активный','Естественный','Пассивный'],c:1,e:'Вакцинация формирует искусственный активный иммунитет.'}
+ ],
+ [
+  {q:'Какой метод позволяет записать электрическую активность сердца ребёнка?',a:['Рентген','ЭКГ','Флюорография','Спирометрия'],c:1,e:'Электрокардиография записывает электрическую активность сердца.'},
+  {q:'Является ли дыхательная аритмия нормой у здоровых детей?',a:['Нет, это опасная болезнь','Да, это абсолютная норма для детей','Только у взрослых','Только при болезни лёгких'],c:1,e:'У здоровых детей умеренное учащение пульса на вдохе часто является нормой.'}
+ ]
+];
+const chemistryQuestions=[
+ [
+  {q:'В каком агрегатном состоянии вещество не сохраняет ни форму, ни объём?',a:['Твёрдое','Жидкое','Газообразное','Кристаллическое'],c:2,e:'Газ занимает весь доступный объём и не сохраняет форму.'},
+  {q:'Как называется переход воды из жидкости в пар?',a:['Плавление','Испарение','Кристаллизация','Конденсация'],c:1,e:'Переход жидкости в газообразное состояние называется испарением.'}
+ ],
+ [
+  {q:'Какие частицы находятся в ядре атома?',a:['Только электроны','Протоны и нейтроны','Электроны и протоны','Только нейтроны'],c:1,e:'Ядро атома состоит из протонов и нейтронов.'},
+  {q:'Какой заряд имеет электрон?',a:['Положительный','Отрицательный','Нейтральный','Двойной положительный'],c:1,e:'Электрон имеет отрицательный элементарный заряд.'}
+ ],
+ [
+  {q:'Кто создал периодическую систему химических элементов?',a:['М. В. Ломоносов','Д. И. Менделеев','А. М. Бутлеров','И. П. Павлов'],c:1,e:'Периодическую систему создал Дмитрий Иванович Менделеев.'},
+  {q:'Что показывает порядковый номер элемента?',a:['Число нейтронов','Число протонов в ядре','Массу молекулы','Число связей'],c:1,e:'Порядковый номер равен числу протонов в ядре атома.'}
+ ],
+ [
+  {q:'Какой тип связи возникает между металлом и неметаллом, например NaCl?',a:['Ковалентная неполярная','Ионная','Металлическая','Водородная'],c:1,e:'NaCl образован ионной связью.'},
+  {q:'За счёт чего образуется ковалентная связь?',a:['Полного переноса электронов','Образования общих электронных пар','Притяжения протонов','Отталивания ядер'],c:1,e:'Ковалентная связь образуется общими электронными парами.'}
+ ],
+ [
+  {q:'Сколько атомов водорода в молекуле H2O?',a:['1','2','3','4'],c:1,e:'Формула H2O содержит два атома водорода.'},
+  {q:'Что показывает индекс в формуле, например цифра 2 в O2?',a:['Коэффициент','Число атомов в молекуле','Валентность','Заряд ядра'],c:1,e:'Индекс показывает число атомов данного элемента в молекуле.'}
+ ],
+ [
+  {q:'Какой признак может указывать на химическую реакцию?',a:['Изменение формы мела','Выпадение осадка или выделение газа','Таяние льда','Пересыпание вещества'],c:1,e:'Осадки, газ и изменение цвета могут свидетельствовать о реакции.'},
+  {q:'Как называется реакция образования одного сложного вещества из простых?',a:['Разложение','Соединение','Обмен','Замещение'],c:1,e:'Образование сложного вещества из простых называется реакцией соединения.'}
+ ],
+ [
+  {q:'Как называется частица, принимающая электроны в реакции?',a:['Восстановитель','Окислитель','Катализатор','Индикатор'],c:1,e:'Окислитель принимает электроны.'},
+  {q:'Что происходит с восстановителем в реакции?',a:['Принимает электроны','Отдаёт электроны','Не меняет заряд','Растворяется полностью'],c:1,e:'Восстановитель отдаёт электроны.'}
+ ],
+ [
+  {q:'Какая кислота содержится в желудочном соке?',a:['Серная','Соляная','Угольная','Азотная'],c:1,e:'Желудочный сок содержит соляную кислоту HCl.'},
+  {q:'К какому классу относится поваренная соль NaCl?',a:['Кислоты','Основания','Соли','Оксиды'],c:2,e:'NaCl является типичной средней солью.'}
+ ],
+ [
+  {q:'Как называется раствор, который при данной температуре больше не растворяет вещество?',a:['Разбавленный','Ненасыщенный','Насыщенный','Истинный'],c:2,e:'Раствор, содержащий максимум растворённого вещества при данной температуре, насыщенный.'},
+  {q:'Какой раствор с 0,9% NaCl используют для капельниц?',a:['Спиртовой','Физиологический','Кислотный','Насыщенный сахарный'],c:1,e:'Для инфузий используют физиологический раствор.'}
+ ],
+ [
+  {q:'Какой газ необходим для дыхания человека и работы сердца?',a:['Азот','Углекислый газ','Кислород','Водород'],c:2,e:'Клетки организма используют кислород для получения энергии.'},
+  {q:'Какой объём занимает 1 моль газа при нормальных условиях?',a:['10 л','22,4 л','100 л','1 л'],c:1,e:'Молярный объём идеального газа при н.у. равен 22,4 л.'}
+ ],
+ [
+  {q:'Какой металл входит в состав гемоглобина и переносит кислород?',a:['Медь','Железо','Алюминий','Серебро'],c:1,e:'Гемоглобин содержит ионы железа.'},
+  {q:'Ионы каких металлов важны для ритма сокращений сердца?',a:['Золото и платина','Калий и кальций','Свинец и ртуть','Железо и серебро'],c:1,e:'Калий и кальций участвуют в работе сердечной мышцы.'}
+ ],
+ [
+  {q:'Как называется раздел науки о химических процессах в организме и лекарствах?',a:['Астрономия','Биохимия и фармакология','Геология','Металлургия'],c:1,e:'Биохимия и фармакология изучают процессы в организме и действие лекарств.'},
+  {q:'Какое вещество обеззараживает раны и выделяет кислород при контакте с кровью?',a:['Уксус','Перекись водорода','Поваренная соль','Серная кислота'],c:1,e:'Перекись водорода применяют как антисептик.'}
+ ]
+];
+const englishQuestions=[
+ [
+  {q:'Выберите форму: A cardiologist ___ people’s hearts every day.',a:['check','checks','checking','checked'],c:1,e:'Для he/she/it в Present Simple к глаголу добавляется окончание -s.'},
+  {q:'Какой вспомогательный глагол нужен: ___ you want to be a doctor?',a:['Does','Do','Is','Are'],c:1,e:'Для местоимения you используется вспомогательный глагол do.'}
+ ],
+ [
+  {q:'Выберите вариант: Look! The doctor ___ the patient’s pulse now.',a:['measures','measured','is measuring','measure'],c:2,e:'Для действия прямо сейчас используется am/is/are + глагол с -ing.'},
+  {q:'Как образуется Present Continuous?',a:['do/does + глагол','am/is/are + глагол с окончанием -ing','will + глагол','did + глагол'],c:1,e:'Present Continuous образуется с am/is/are и глаголом с окончанием -ing.'}
+ ],
+ [
+  {q:'Поставьте глагол в прошедшее время: Yesterday I ___ a book.',a:['readed','read','reads','reading'],c:1,e:'Read в Past Simple имеет ту же форму написания, но другое произношение.'},
+  {q:'Выберите отрицание: The patient ___ feel well yesterday.',a:["doesn't","don't","didn't","wasn't"],c:2,e:'В Past Simple для отрицания используется didn’t.'}
+ ],
+ [
+  {q:'Выберите вариант: In the future, I ___ become a cardiologist.',a:['am','did','will','have'],c:2,e:'Для простого будущего используется will.'},
+  {q:'Как переводится: The doctor will examine you tomorrow?',a:['Врач осмотрел вчера','Врач осмотрит завтра','Врач осматривает сейчас','Врач не осмотрит'],c:1,e:'Will examine означает действие в будущем.'}
+ ],
+ [
+  {q:'Как по-английски «сердце»?',a:['Brain','Lungs','Heart','Liver'],c:2,e:'Heart переводится как сердце.'},
+  {q:'Что означает слово Blood?',a:['Кость','Кровь','Мышца','Желудок'],c:1,e:'Blood переводится как кровь.'}
+ ],
+ [
+  {q:'Вставьте предлог: The heart is ___ the chest.',a:['on','at','in','under'],c:2,e:'Сердце находится внутри грудной клетки, поэтому используется in.'},
+  {q:'Вставьте предлог времени: My lesson starts ___ 9 o’clock.',a:['in','on','at','to'],c:2,e:'Точное время требует предлог at.'}
+ ],
+ [
+  {q:'Образуйте сравнительную степень от fast:',a:['more fast','faster','fastest','the faster'],c:1,e:'Для fast используется сравнительная форма faster.'},
+  {q:'Выберите форму от important:',a:['importanter','more important','most important','the most'],c:1,e:'Для длинных прилагательных используется more important.'}
+ ],
+ [
+  {q:'Выберите вариант: The heart is ___ important organ.',a:['more','the most','most','the more'],c:1,e:'Для превосходной степени используется the most.'},
+  {q:'Образуйте превосходную степень от good:',a:['the goodest','more good','the best','better'],c:2,e:'Good имеет исключительную форму: the best.'}
+ ],
+ [
+  {q:'Что спросит врач о симптомах?',a:['How old are you?','What are your symptoms?','What is your hobby?','Where do you live?'],c:1,e:'Вопрос о жалобах — What are your symptoms? или Where does it hurt?'},
+  {q:'Как сказать «У меня болит голова»?',a:['I have a stomachache','I have a headache','I have a toothache','I have a fever'],c:1,e:'I have a headache означает у меня болит голова.'}
+ ],
+ [
+  {q:'Сколько раз в день бьётся сердце согласно тексту?',a:['1000','10000','Около 100000','1000000'],c:2,e:'В тексте сказано около 100 тысяч сокращений в день.'},
+  {q:'Что делает сердце согласно pumps blood?',a:['Очищает воздух','Качает кровь','Переваривает пищу','Делает электричество'],c:1,e:'Pumps blood означает перекачивает кровь.'}
+ ],
+ [
+  {q:'Какое слово лучше начать заключение отчёта?',a:['Hello','In conclusion','Once upon a time','Bye-bye'],c:1,e:'In conclusion формально обозначает начало вывода.'},
+  {q:'Какой стиль нужен в научном отчёте?',a:['Сленг','Официальный формальный стиль','Шуточный стиль','Личный чат'],c:1,e:'Научный и медицинский отчёт пишут в официальном стиле.'}
+ ],
+ [
+  {q:'Как начать презентацию?',a:['Listen to me now','Good morning! Today I want to talk about heart health','I do not know','The end'],c:1,e:'Презентацию начинают с приветствия и темы.'},
+  {q:'Как по-английски «здоровый образ жизни»?',a:['Bad habits','Healthy lifestyle','Fast food','Good night'],c:1,e:'Healthy lifestyle переводится как здоровый образ жизни.'}
+ ]
+];
+function getQuestions(){
+ const s=subjects[activeSubject],topic=s.topics[activeTopic];
+ const practice=practiceForTopic(topic);
+ const title=ruTitles[activeSubject][activeTopic];
+ if(activeSubject==='biology'){
+  const questions=biologyQuestions[activeTopic];
+  if(questions)return [
+   {q:questions[0].q,a:questions[0].a,c:questions[0].c,explanation:questions[0].e},
+   {q:questions[1].q,a:questions[1].a,c:questions[1].c,explanation:questions[1].e},
+   {q:'Что ученик должен объяснить по теме «'+title+'»?',a:['Только название','Основную суть и её применение','Историю другого предмета','Ничего'],c:1,explanation:'Для закрепления темы необходимо объяснить основную суть и практическое применение.'},
+   {q:'Какое утверждение верно для темы «'+title+'»?',a:['Нужно понимать правило и применять его','Тема не изучается','У темы нет практики','Все варианты неверны'],c:0,explanation:'Правило темы необходимо понимать и применять на практике.'},
+   {q:'Как лучше всего закрепить тему «'+title+'»?',a:['Только прочитать название','Выполнять практические примеры','Ничего не делать','Посмотреть видео и сразу забыть'],c:1,explanation:'Практические примеры помогают лучше усвоить тему.'}
+  ];
+ }
+ if(activeSubject==='math'){
+  const questions=mathQuestions[activeTopic];
+  if(questions)return [
+   {q:questions[0].q,a:questions[0].a,c:questions[0].c,explanation:questions[0].e},
+   {q:questions[1].q,a:questions[1].a,c:questions[1].c,explanation:questions[1].e},
+   {q:'Что ученик должен объяснить по теме «'+title+'»?',a:['Только название','Правило и практическое применение','Историю другого предмета','Ничего'],c:1,explanation:'Для закрепления темы объясните правило и покажите практический пример.'},
+   {q:'Какое утверждение верно для темы «'+title+'»?',a:['Нужно понять правило и применить его','Тема не изучается','У темы нет практики','Все варианты неверны'],c:0,explanation:'Правило темы необходимо понимать и применять на практике.'},
+   {q:'Как лучше всего закрепить тему «'+title+'»?',a:['Только прочитать название','Выполнять практические примеры','Ничего не делать','Посмотреть видео и сразу забыть'],c:1,explanation:'Практические примеры помогают лучше усвоить тему.'}
+  ];
+ }
+  if(activeSubject==='chemistry'){
+   const questions=chemistryQuestions[activeTopic];
+   if(questions)return [
+    {q:questions[0].q,a:questions[0].a,c:questions[0].c,explanation:questions[0].e},
+    {q:questions[1].q,a:questions[1].a,c:questions[1].c,explanation:questions[1].e},
+    {q:'Что важно объяснить по теме «'+title+'»?',a:['Только название','Суть понятия и практический пример','Историю другого предмета','Ничего'],c:1,explanation:'По химической теме нужно объяснить понятие и привести пример.'},
+    {q:'Какое утверждение верно для темы «'+title+'»?',a:['Нужно понимать правило и применять его','Тема не изучается','У темы нет практики','Все варианты неверны'],c:0,explanation:'Понятие должно быть закреплено практическим примером.'},
+    {q:'Как лучше всего закрепить тему «'+title+'»?',a:['Только прочитать название','Выполнять практические примеры','Ничего не делать','Посмотреть видео и сразу забыть'],c:1,explanation:'Практические примеры помогают лучше усвоить химию.'}
+   ];
+  }
+  if(activeSubject==='english'){
+   const questions=englishQuestions[activeTopic];
+   if(questions)return [
+    {q:questions[0].q,a:questions[0].a,c:questions[0].c,explanation:questions[0].e},
+    {q:questions[1].q,a:questions[1].a,c:questions[1].c,explanation:questions[1].e},
+    {q:'Что важно объяснить по теме «'+title+'»?',a:['Только название','Правило и пример на английском','Историю другого предмета','Ничего'],c:1,explanation:'Для закрепления английской темы нужно привести правило и пример.'},
+    {q:'Какое утверждение верно для темы «'+title+'»?',a:['Нужно понимать правило и составлять примеры','Тема не изучается','У темы нет практики','Все варианты неверны'],c:0,explanation:'Правило закрепляется составлением собственных английских предложений.'},
+    {q:'Как лучше всего закрепить тему «'+title+'»?',a:['Только прочитать название','Выполнять практические упражнения','Ничего не делать','Посмотреть видео и сразу забыть'],c:1,explanation:'Практические упражнения помогают лучше запомнить английскую тему.'}
+   ];
+  }
+ return [
+  {q:'В чём заключается основная идея темы «'+title+'»?',a:[ruLessons[activeSubject],'Тема не связана с предметом','Это только историческая справка','Нет правильного ответа'],c:0,explanation:ruLessons[activeSubject]},
+  {q:'Какой практический шаг подходит для этой темы?',a:[practice[0],practice[1],practice[2],'Ответы не относятся к теме'],c:0,explanation:practice[0]},
+  {q:'Что ученик должен объяснить по этой теме?',a:['Только название','Основную суть и логическое объяснение','Историю другого предмета','Ничего'],c:1,explanation:'Для закрепления темы необходимо объяснить основную суть и её применение.'},
+  {q:'Какое утверждение является верным для темы «'+title+'»?',a:['Нужно понимать правило и применять его','Это тема не изучается','У этой темы нет практики','Все варианты неверны'],c:0,explanation:'Правило темы необходимо понимать и применять на практике.'},
+  {q:'Как лучше всего закрепить данную тему?',a:['Только прочитать название','Выполнять практические примеры','Ничего не делать','Посмотреть видео и сразу забыть'],c:1,explanation:'Практические примеры лучше всего помогают усвоить тему.'}
+ ]
+}
+document.getElementById('startTest').onclick=()=>{quizIndex=0;answers=[];selected=null;document.getElementById('lessonView').style.display='none';document.getElementById('resultView').classList.remove('active');document.getElementById('quizView').classList.add('active');showQuestion()};
+function showQuestion(){const qs=getQuestions(),item=qs[quizIndex];document.getElementById('quizCount').textContent=`Вопрос ${quizIndex+1}/${qs.length}`;document.getElementById('quizBar').style.width=((quizIndex+1)/qs.length*100)+'%';document.getElementById('questionText').textContent=item.q;const box=document.getElementById('answers');box.innerHTML='';selected=null;document.getElementById('nextQuestion').disabled=true;item.a.forEach((text,i)=>{const b=document.createElement('button');b.className='answer';b.textContent=text;b.onclick=()=>{box.querySelectorAll('.answer').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');selected=i;document.getElementById('nextQuestion').disabled=false};box.appendChild(b)})}
+document.getElementById('nextQuestion').onclick=()=>{answers.push(selected);if(quizIndex<4){quizIndex++;showQuestion()}else finishQuiz()};
+document.getElementById('exitQuiz').onclick=()=>openSubjectLesson(activeTopic);
+function finishQuiz(){const qs=getQuestions();let correct=0;const errors=[];answers.forEach((a,i)=>{if(a===qs[i].c)correct++;else errors.push({q:qs[i].q,selected:qs[i].a[a],correct:qs[i].a[qs[i].c],explanation:qs[i].explanation})});const percent=correct*20;const result={percent,correct,wrong:5-correct,errors,date:new Date().toLocaleDateString('ru-RU')};state.testResults[topicKey(activeSubject,activeTopic)]=result;state.activity.unshift({title:ruTitles[activeSubject][activeTopic],subject:subjects[activeSubject].name,result:percent+'%',date:result.date});saveState();document.getElementById('quizView').classList.remove('active');document.getElementById('resultView').classList.add('active');document.getElementById('scoreText').textContent=percent+'%';document.getElementById('scoreRing').style.background=`conic-gradient(var(--green) 0 ${percent}%,#edf0f5 ${percent}% 100%)`;document.getElementById('correctCount').textContent=correct;document.getElementById('wrongCount').textContent=5-correct;document.getElementById('pointCount').textContent=percent+'/100';document.getElementById('errorReview').innerHTML=errors.length?errors.map(e=>`<div class="review"><b>Вопрос:</b> ${escapeHTML(e.q)}<br><b>Ваш ответ:</b> ${escapeHTML(e.selected)}<br><b>Правильный ответ:</b> ${escapeHTML(e.correct)}<br>${escapeHTML(e.explanation)}</div>`).join(''):`<div class="review" style="border-color:#d9eee5;background:#f5fcf9"><b style="color:var(--green)">Ошибок нет — отличный результат!</b></div>`;
+document.getElementById('continueTopic').textContent=percent>=70?(activeTopic<subjects[activeSubject].topics.length-1?'Перейти к следующей теме':'Предмет завершён'):'Повторно изучить тему';document.getElementById('continueTopic').disabled=false}
+document.getElementById('retryTest').onclick=()=>{quizIndex=0;answers=[];document.getElementById('resultView').classList.remove('active');document.getElementById('quizView').classList.add('active');showQuestion()};
+document.getElementById('continueTopic').onclick=()=>{const r=state.testResults[topicKey(activeSubject,activeTopic)];if(r.percent>=70){if(activeTopic<subjects[activeSubject].topics.length-1)openSubjectLesson(activeTopic+1);else toast('Все доступные темы этого предмета завершены')}else openSubjectLesson(activeTopic)};
+
+function addAIMessage(container,text,user=false){const m=document.createElement('div');m.className='message'+(user?' user':'');if(user)m.innerHTML=`<div class="bubble">${escapeHTML(text)}</div>`;else m.innerHTML=`<div class="ai-avatar">AI</div><div class="bubble">${escapeHTML(text)}</div>`;container.appendChild(m);container.scrollTop=container.scrollHeight}
+function aiAnswer(q){const x=q.toLowerCase();if(x.includes('серд')||x.includes('желудоч')||x.includes('предсерд'))return 'Сердце состоит из четырёх камер: правого и левого предсердий, правого и левого желудочков. Правый желудочек направляет кровь в лёгкие, левый — в аорту.';if(x.includes('дроб')||x.includes('математ'))return 'В дроби числитель показывает количество частей, а знаменатель — на сколько частей разделено целое. Например, 3/4 означает три из четырёх частей.';if(x.includes('хим')||x.includes('атом'))return 'Атом состоит из протонов, нейтронов и электронов. Протоны определяют химический элемент.';if(x.includes('формул')||x.includes('h2o'))return 'Формула H2O означает молекулу воды, состоящую из двух атомов водорода и одного атома кислорода.';if(x.includes('тест')||x.includes('результ'))return 'Для прохождения теста необходимо набрать минимум 70%. В тесте пять вопросов, каждый приносит 20 баллов.';return 'Я понял ваш вопрос. Сначала изучите текст урока и видео, затем выполните практические задания и свяжите ответ с основной концепцией темы.'}
+document.getElementById('aiSend').onclick=()=>sendAI();document.getElementById('aiInput').onkeydown=e=>{if(e.key==='Enter')sendAI()};
+function sendAI(){const i=document.getElementById('aiInput'),q=i.value.trim();if(!q)return;const c=document.getElementById('aiMessages');addAIMessage(c,q,true);i.value='';setTimeout(()=>addAIMessage(c,aiAnswer(q)),350)}
+document.getElementById('topChat').onclick=()=>openPage('chat');
+let attachedName='';
+document.getElementById('attachFile').onclick=()=>{const input=document.createElement('input');input.type='file';input.accept='.jpg,.jpeg,.png,.pdf,.txt,.doc,.docx';input.onchange=()=>{if(input.files[0]){attachedName=input.files[0].name;document.getElementById('homeInput').value='';toast('Файл прикреплён: '+attachedName)}};input.click()};
+document.getElementById('homeSend').onclick=sendHomework;document.getElementById('homeInput').onkeydown=e=>{if(e.key==='Enter')sendHomework()};
+function sendHomework(){const i=document.getElementById('homeInput'),text=i.value.trim();if(!text&&!attachedName)return;const c=document.getElementById('homeMessages'),display=text||(attachedName+' — файл');addAIMessage(c,display,true);let result;if(attachedName){result={errors:1,summary:'Текст файла не распознан полностью. Проверьте фотографию и укажите каждый шаг решения.'}}else{const words=text.split(/\s+/).length;result=words<8?{errors:2,summary:'Ответ слишком короткий. Добавьте основание, подробное объяснение и пример.'}:{errors:text.includes('ошиб')||text.includes('неправ')?1:0,summary:'Ответ построен логично. Уточните правило и закрепите решение примером.'}}state.homework.unshift({text:display,errors:result.errors,date:new Date().toLocaleDateString('ru-RU')});state.activity.unshift({title:'Домашнее задание проверено',subject:'Домашняя работа',result:result.errors+' ошибок',date:new Date().toLocaleDateString('ru-RU')});saveState();i.value='';attachedName='';setTimeout(()=>addAIMessage(c,result.summary+' Количество ошибок: '+result.errors),350)}
+
+document.getElementById('parentEntry').onclick=()=>document.getElementById('parentModal').classList.add('open');
+document.getElementById('closeParent').onclick=()=>document.getElementById('parentModal').classList.remove('open');
+document.getElementById('loginParent').onclick=()=>{const pin=document.getElementById('parentPin').value;if(pin==='2003'){document.getElementById('parentModal').classList.remove('open');openPage('parent');renderParent()}else toast('Неверный PIN-код. Демонстрационный PIN: 2003')};
+document.getElementById('parentLogout').onclick=()=>openPage('dashboard');
+function populateVideoTopics(){const subject=document.getElementById('videoSubject').value;const select=document.getElementById('videoTopic');select.innerHTML='';ruTitles[subject].forEach((title,i)=>select.add(new Option(title,i)))}
+document.getElementById('videoSubject').onchange=populateVideoTopics;
+document.getElementById('saveParentVideo').onclick=()=>{const subject=document.getElementById('videoSubject').value,index=document.getElementById('videoTopic').value,input=document.getElementById('videoLink').value;const id=extractYouTubeId(input);if(!id){toast('Введите корректную YouTube-ссылку или ID');return}state.customVideos=state.customVideos||{};state.customVideos[topicKey(subject,Number(index))]=id;saveState();document.getElementById('videoLink').value='';toast('Видео сохранено для темы')};
+document.getElementById('topProfile').onclick=()=>document.getElementById('parentEntry').click();
+document.getElementById('topBell').onclick=()=>toast('Новое уведомление: готовьтесь к сегодняшнему уроку');
+document.getElementById('resetProgress').onclick=()=>{if(confirm('Удалить весь прогресс тестов и обучения?')){state=JSON.parse(JSON.stringify(stateDefault));saveState();renderAll();toast('Прогресс сброшен')}};
+function renderParent(){
+ let completed=0,tests=0,total=0,totalErrors=0;
+ Object.entries(state.testResults).forEach(([k,r])=>{completed+=r.percent>=70?1:0;tests++;total+=r.percent;totalErrors+=r.wrong});const hwErrors=state.homework.reduce((n,h)=>n+h.errors,0);const avg=tests?Math.round(total/tests):0;
+ ensureStudy();
+ const adjustedAvg=Math.max(0,avg-(state.study.penalty||0));
+ const key=studyPeriodKey();const todayMinutes=key&&state.study.daily[key]?state.study.daily[key].minutes||0:0;
+ document.getElementById('parentStats').innerHTML=`<div class="stat-card"><span>Завершённые темы</span><b>${completed}/48</b><small>План на 3 месяца</small></div><div class="stat-card"><span>Средний балл теста</span><b>${adjustedAvg}%</b><small>Тестов пройдено: ${tests}</small></div><div class="stat-card"><span>Ошибки в тестах</span><b>${totalErrors}</b><small>Ошибок в ДЗ: ${hwErrors}</small></div><div class="stat-card"><span>Домашние задания</span><b>${state.homework.length}</b><small>${hwErrors?'Есть ошибки':'Без ошибок'}</small></div><div class="stat-card"><span>20:00–01:00</span><b>${todayMinutes}/60 мин</b><small>${state.study.penalty?'Штраф -1 балл':'Восполнение: '+(state.study.recoveryMinutes||0)+' мин'}</small></div>`;
+ const rows=document.getElementById('reportRows');rows.innerHTML='';
+ Object.entries(state.testResults).slice(-8).reverse().forEach(([k,r])=>{const [subject,index]=k.split('-');const s=subjects[subject];rows.innerHTML+=`<tr><td><b>${s.name}</b><br><span style="color:var(--muted)">${ruTitles[subject][Number(index)]}</span></td><td><b>${r.percent}%</b></td><td>${r.date}</td><td><span class="status ${r.percent>=70?'done':'now'}">${r.percent>=70?'Пройден':'Повторить'}</span></td></tr>`});
+ if(!rows.innerHTML)rows.innerHTML='<tr><td colspan="4" style="color:var(--muted)">Результатов тестов пока нет.</td></tr>';
+ const activity=document.getElementById('activityRows');activity.innerHTML='';
+ state.activity.slice(0,6).forEach(a=>activity.innerHTML+=`<div class="activity-row"><div class="subject-icon biology">✓</div><div><strong>${escapeHTML(a.title)}</strong><br><span>${escapeHTML(a.subject)} • ${escapeHTML(a.date)}</span></div><span class="status ${a.result.includes('xato')?'now':'done'}">${escapeHTML(a.result)}</span></div>`);
+ if(!activity.innerHTML)activity.innerHTML='<div style="font-size:10px;color:var(--muted);padding:10px">Активности пока нет.</div>';
+}
+function renderTasks(){const total=4,done=Math.min(3,state.homework.length);document.getElementById('taskSummary').innerHTML=`<div class="task-row"><b>Задания на сегодня</b><b>${done}/${total}</b></div><div class="task-row"><span>Конспект по биологии</span><b style="color:var(--green)">Выполнено</b></div><div class="task-row"><span>Упражнения по химии</span><b style="color:var(--green)">Выполнено</b></div><div class="task-row"><span>Проверка домашнего задания</span><b style="color:var(--orange)">${state.homework.length?'Проверено':'Ожидает'}</b></div>`}
+function localDateKey(date=new Date()){const y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,'0'),d=String(date.getDate()).padStart(2,'0');return `${y}-${m}-${d}`}
+function studyPeriodKey(){const now=new Date(),hour=now.getHours();if(hour>=20)return localDateKey(now);if(hour<1){const prev=new Date(now);prev.setDate(prev.getDate()-1);return localDateKey(prev)}return null}
+function previousStudyPeriodKey(){const now=new Date(),hour=now.getHours();let prev=new Date(now);if(hour>=20||hour<1)prev.setDate(prev.getDate()-1);else prev.setDate(prev.getDate()-1);return localDateKey(prev)}
+function ensureStudy(){state.study=state.study||{daily:{},penalty:0,recoveryMinutes:0};state.study.daily=state.study.daily||{}}
+function evaluateStudyPeriod(){
+ ensureStudy();
+ const now=new Date(),hour=now.getHours();
+ if(hour>=1&&hour<20){
+  const prev=previousStudyPeriodKey();
+  const record=state.study.daily[prev];
+  if(!record){state.study.daily[prev]={minutes:0,evaluated:true,missed:true};addStudyPenalty()}
+  else if(!record.evaluated){record.evaluated=true;if((record.minutes||0)<60)addStudyPenalty()}
+ }
+ if(hour>=20){const key=studyPeriodKey();const record=state.study.daily[key];if(record&&record.evaluated){delete record.evaluated}}
+ checkRecovery();
+}
+function addStudyPenalty(){
+ ensureStudy();
+ if(state.study.penalty>=1)return;
+ state.study.penalty=1;
+ state.study.recoveryMinutes=0;
+ state.activity.unshift({title:'Ежедневный режим нарушен',subject:'Контроль обучения',result:'-1 балл',date:new Date().toLocaleDateString('ru-RU')});
+ localStorage.setItem('biolearn_state',JSON.stringify(state));
+ toast('Штраф: -1 балл. Нужны 2 часа восполняющего обучения');
+}
+function checkRecovery(){
+ ensureStudy();
+ if(state.study.penalty<1)return;
+ const tests=Object.values(state.testResults||{});
+ const allExcellent=tests.length>0&&tests.every(r=>r.percent>=90);
+ const homeworkPerfect=state.homework.length>0&&state.homework.every(h=>h.errors===0);
+ if(state.study.recoveryMinutes>=120&&allExcellent&&homeworkPerfect){
+  state.study.penalty=0;
+  state.study.recoveryMinutes=0;
+  state.activity.unshift({title:'Восполнение завершено',subject:'Контроль обучения',result:'Штраф снят',date:new Date().toLocaleDateString('ru-RU')});
+  localStorage.setItem('biolearn_state',JSON.stringify(state));
+ }
+}
+function renderDailyControl(){
+ ensureStudy();
+ const key=studyPeriodKey();
+ const record=key?state.study.daily[key]:null;
+ const minutes=record?record.minutes||0:0;
+ const control=document.getElementById('dailyControl');
+ if(!control)return;
+ if(state.study.penalty>0){
+  const progress=Math.min(120,state.study.recoveryMinutes||0);
+  control.className='daily-control penalty';
+  control.innerHTML=`<div><strong>Штраф: -1 балл</strong><span>Восполнение: ${progress}/120 мин • нужны все тесты от 90% и ДЗ без ошибок</span></div><button class="primary" data-go="subjects">Учиться 2 часа</button>`;
+ }else{
+  control.className='daily-control '+(minutes>=60?'done':'');
+  control.innerHTML=`<div><strong>${minutes>=60?'Норма выполнена':'Контрольный режим 20:00–01:00'}</strong><span>Сегодня в окне занятий: ${minutes}/60 мин</span></div><button class="secondary" data-go="subjects">Перейти к уроку</button>`;
+ }
+ control.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>openPage(b.dataset.go));
+}
+setInterval(()=>{
+ ensureStudy();
+ evaluateStudyPeriod();
+ const now=new Date(),hour=now.getHours();
+ const inWindow=(hour>=20||hour<1);
+ if(inWindow&&document.visibilityState==='visible'&&document.hasFocus()&&document.querySelector('#subjects.active')){
+  const key=studyPeriodKey();
+  if(key){state.study.daily[key]=state.study.daily[key]||{minutes:0,evaluated:false};state.study.daily[key].minutes=(state.study.daily[key].minutes||0)+1}
+  if(state.study.penalty>0)state.study.recoveryMinutes=(state.study.recoveryMinutes||0)+1;
+  checkRecovery();
+  saveState();
+ }
+ renderDailyControl();
+},60000);
+function renderTasks(){const total=4,done=Math.min(3,state.homework.length);document.getElementById('taskSummary').innerHTML=`<div class="task-row"><b>Задания на сегодня</b><b>${done}/${total}</b></div><div class="task-row"><span>Конспект по биологии</span><b style="color:var(--green)">Выполнено</b></div><div class="task-row"><span>Упражнения по химии</span><b style="color:var(--green)">Выполнено</b></div><div class="task-row"><span>Проверка домашнего задания</span><b style="color:var(--orange)">${state.homework.length?'Проверено':'Ожидает'}</b></div>`}
+function renderAll(){renderSubjects();renderTopicList();renderLesson();renderParent();renderTasks();renderDailyControl();evaluateStudyPeriod();const total=Object.entries(state.testResults).filter(([k,r])=>r.percent>=70).length;document.getElementById('dashboardSummary').textContent=`Завершено тем: ${total} • план на 3 месяца содержит 48 тем.`}
+function toast(text){const t=document.getElementById('toast');t.textContent=text;t.classList.add('show');clearTimeout(t._timer);t._timer=setTimeout(()=>t.classList.remove('show'),2600)}
+populateVideoTopics();renderAll();openSubjectLesson(0);
+</script>
+</body>
+</html>
